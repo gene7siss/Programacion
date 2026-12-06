@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Libros - Biblioteca Personal{% endblock %}
+
+{% block content %}
+<div class="card p-4 mb-4">
+    <h5 class="mb-3"><i class="bi bi-search me-2"></i>Buscar en la biblioteca</h5>
+    <form method="GET" action="{{ url_for('index') }}" class="row g-2">
+        <div class="col-md-3">
+            <select name="criterio" class="form-select">
+                <option value="titulo" {% if criterio == 'titulo' %}selected{% endif %}>Por Título</option>
+                <option value="autor" {% if criterio == 'autor' %}selected{% endif %}>Por Autor</option>
+                <option value="genero" {% if criterio == 'genero' %}selected{% endif %}>Por Género</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="q" class="form-control" placeholder="Escribe tu búsqueda..." value="{{ busqueda }}">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100">
+                <i class="bi bi-funnel me-1"></i>Filtrar
+            </button>
+            {% if busqueda %}
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Limpiar</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Libros Registrados ({{ libros|length }})</h4>
+    </div>
+
+    {% if libros %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Género</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                    <tr>
+                        <td class="fw-semibold">{{ libro.titulo }}</td>
+                        <td>{{ libro.autor }}</td>
+                        <td><span class="text-muted">{{ libro.genero }}</span></td>
+                        <td>
+                            {% if libro.estado == 'Leído' %}
+                                <span class="badge bg-success badge-estado">Leído</span>
+                            {% elif libro.estado == 'Leyendo' %}
+                                <span class="badge bg-warning text-dark badge-estado">Leyendo</span>
+                            {% else %}
+                                <span class="badge bg-secondary badge-estado">Pendiente</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ url_for('editar_libro', libro_id=libro.id) }}" class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+                            <form action="{{ url_for('eliminar_libro', libro_id=libro.id) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('¿Estás seguro de eliminar «{{ libro.titulo }}»?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-journal-x display-4"></i>
+            <p class="mt-3 mb-1">No se encontraron libros registrados.</p>
+            <a href="{{ url_for('agregar_libro') }}" class="btn btn-primary btn-sm mt-2">Agregar el primer libro</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
