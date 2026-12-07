@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar Libros - Biblioteca Personal{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Buscar en la Biblioteca</h1>
+
+    <form action="{{ url_for('buscar') }}" method="GET" class="search-form">
+        <select name="criterio" class="search-select">
+            <option value="titulo" {% if criterio == 'titulo' %}selected{% endif %}>Titulo</option>
+            <option value="autor" {% if criterio == 'autor' %}selected{% endif %}>Autor</option>
+            <option value="genero" {% if criterio == 'genero' %}selected{% endif %}>Genero</option>
+        </select>
+        <input type="text" name="q" value="{{ termino }}" placeholder="Escribe tu busqueda..." class="search-input">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    {% if busqueda_realizada %}
+        <div class="search-results">
+            <h2>Resultados para "{{ termino }}" ({{ resultados|length }})</h2>
+
+            {% if resultados %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Titulo</th>
+                                <th>Autor</th>
+                                <th>Genero</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for libro in resultados %}
+                                <tr>
+                                    <td><strong>{{ libro.titulo }}</strong></td>
+                                    <td>{{ libro.autor }}</td>
+                                    <td>{{ libro.genero }}</td>
+                                    <td>{{ libro.estado }}</td>
+                                    <td class="actions">
+                                        <a href="{{ url_for('editar', libro_id=libro.id) }}" class="btn btn-sm btn-secondary">Editar</a>
+                                        <a href="{{ url_for('eliminar', libro_id=libro.id) }}" class="btn btn-sm btn-danger">Eliminar</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No se encontraron libros que coincidan con tu busqueda.</p>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

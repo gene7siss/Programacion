@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar Eliminacion - Biblioteca Personal{% endblock %}
+
+{% block content %}
+<section class="card confirm-card">
+    <h1>Confirmar Eliminacion</h1>
+    <p class="warning-text">Estas seguro de que deseas eliminar el siguiente libro de tu biblioteca? Esta accion no se puede deshacer.</p>
+
+    <div class="book-details">
+        <p><strong>ID:</strong> {{ libro.id }}</p>
+        <p><strong>Titulo:</strong> {{ libro.titulo }}</p>
+        <p><strong>Autor:</strong> {{ libro.autor }}</p>
+        <p><strong>Genero:</strong> {{ libro.genero }}</p>
+        <p><strong>Estado:</strong> {{ libro.estado }}</p>
+    </div>
+
+    <form action="{{ url_for('eliminar', libro_id=libro.id) }}" method="POST" class="form-actions">
+        <button type="submit" class="btn btn-danger">Si, Eliminar Libro</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
