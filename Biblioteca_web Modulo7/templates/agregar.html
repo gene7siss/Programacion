@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Agregar Libro - Biblioteca Personal{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>Agregar Nuevo Libro</h1>
+    <form action="{{ url_for('agregar') }}" method="POST" class="form">
+        <div class="form-group">
+            <label for="titulo">Titulo del libro</label>
+            <input type="text" id="titulo" name="titulo" placeholder="Ej. Don Quijote de la Mancha">
+        </div>
+
+        <div class="form-group">
+            <label for="autor">Autor</label>
+            <input type="text" id="autor" name="autor" placeholder="Ej. Miguel de Cervantes">
+        </div>
+
+        <div class="form-group">
+            <label for="genero">Genero</label>
+            <input type="text" id="genero" name="genero" placeholder="Ej. Novela">
+        </div>
+
+        <div class="form-group">
+            <label for="estado">Estado de lectura</label>
+            <select id="estado" name="estado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Leyendo">Leyendo</option>
+                <option value="Leido">Leido</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar Libro</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
