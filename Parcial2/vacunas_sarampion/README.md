@@ -16,23 +16,6 @@ Consultar estimaciones por provincia o comarca: Dado que el indicador del Banco 
 
 Garantizar el modo de solo lectura (GET-only): Rechazar métodos que intenten crear, modificar o eliminar información (POST, PUT, PATCH, DELETE) devolviendo un código de estado 405 Method Not Allowed.
 
-Estructura del proyecto
-
-vacunas_sarampion/
-├── app/
-│   ├── routes/
-│   │   └── vacunas_routes.py
-│   ├── services/
-│   │   └── world_bank_service.py
-│   ├── __init__.py
-│   └── config.py
-├── tests/
-│   └── test_vacunas.py
-├── README.md
-├── requirements.txt
-└── run.py
-
-
 Instalación
 
 Ubícate en la carpeta del proyecto desde tu terminal o PowerShell:
