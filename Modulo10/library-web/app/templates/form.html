@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Editar libro" if mode == "edit" else "Agregar libro" }}{% endblock %}
+
+{% block content %}
+  <h1>{{ "Editar libro" if mode == "edit" else "Agregar nuevo libro" }}</h1>
+
+  <form method="post">
+    <div class="field">
+      <label for="title">Título *</label>
+      <input type="text" id="title" name="title" value="{{ book.get('title', '') }}" required />
+    </div>
+
+    <div class="field">
+      <label for="author">Autor *</label>
+      <input type="text" id="author" name="author" value="{{ book.get('author', '') }}" required />
+    </div>
+
+    <div class="field">
+      <label for="genre">Género</label>
+      <input type="text" id="genre" name="genre" value="{{ book.get('genre', '') }}" />
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">{{ "Guardar cambios" if mode == "edit" else "Guardar libro" }}</button>
+      <a href="{{ url_for('web.index') }}" class="btn">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

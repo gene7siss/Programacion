@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ book.get("title", "Detalle del libro") }}{% endblock %}
+
+{% block content %}
+  <h1>{{ book.get("title") }}</h1>
+  <p><strong>Autor:</strong> {{ book.get("author") }}</p>
+  <p><strong>Género:</strong> {{ book.get("genre") or "No especificado" }}</p>
+
+  <div class="actions" style="margin-top: 1.5rem;">
+    <a href="{{ url_for('web.edit_book', book_id=book.id) }}" class="btn">Editar</a>
+    <form action="{{ url_for('web.delete_book', book_id=book.id) }}" method="post" style="display:inline;">
+      <button type="submit" class="btn danger" onclick="return confirm('¿Eliminar este libro?');">Eliminar</button>
+    </form>
+    <a href="{{ url_for('web.index') }}" class="btn">Volver</a>
+  </div>
+{% endblock %}

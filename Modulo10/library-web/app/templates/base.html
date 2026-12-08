@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Biblioteca Personal{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    a.btn, button.btn { padding: 0.45rem 0.8rem; border: 1px solid #333; background: #f5f5f5; color: #111; text-decoration: none; cursor: pointer; border-radius: 4px; }
+    button.danger { background: #ffe5e5; border-color: #b00020; color: #b00020; }
+    .flash { padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: 4px; }
+    .flash-success { background: #e6f4ea; color: #137333; border: 1px solid #137333; }
+    .flash-danger { background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border-bottom: 1px solid #ddd; padding: 0.6rem; text-align: left; }
+    .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; margin-bottom: 0.3rem; font-weight: bold; }
+    .field input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('web.index') }}" class="btn">Inicio</a>
+    <a href="{{ url_for('web.create_book') }}" class="btn">+ Nuevo libro</a>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
